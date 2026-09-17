@@ -30,10 +30,10 @@ final class DIContainer {
         ProductRepositoryImpl(apiClient: apiClient)
 
     // MARK: - Domain layer (equivalent of Hilt's UseCaseModule)
-    private lazy var getProductsUseCase: GetProductsUseCaseProtocol =
+    private lazy var getProductsUseCase: GetProductsUseCase =
         GetProductsUseCase(repository: productRepository)
 
-    func makeGetProductDetailUseCase() -> GetProductDetailUseCaseProtocol {
+    func makeGetProductDetailUseCase() -> GetProductDetailUseCase {
         GetProductDetailUseCase(repository: productRepository)
     }
 

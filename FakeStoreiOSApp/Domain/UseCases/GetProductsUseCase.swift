@@ -20,11 +20,8 @@
 //  used for DI/mocking.
 //
 
-protocol GetProductsUseCaseProtocol {
-    func execute() async throws -> [Product]
-}
 
-final class GetProductsUseCase: GetProductsUseCaseProtocol {
+final class GetProductsUseCase {
 
     // Constructor injection — same as Hilt/Koin injecting the repository
     // interface (not the concrete impl) into your Android UseCase.

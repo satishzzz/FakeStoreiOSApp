@@ -42,9 +42,9 @@ final class ProductListViewModel: ObservableObject {
     // Constructor-injected UseCase (protocol, not concrete type) — same as
     // Hilt injecting `GetProductsUseCase` into an Android ViewModel's
     // constructor.
-    private let getProductsUseCase: GetProductsUseCaseProtocol
+    private let getProductsUseCase: GetProductsUseCase
 
-    init(getProductsUseCase: GetProductsUseCaseProtocol) {
+    init(getProductsUseCase: GetProductsUseCase) {
         self.getProductsUseCase = getProductsUseCase
     }
 

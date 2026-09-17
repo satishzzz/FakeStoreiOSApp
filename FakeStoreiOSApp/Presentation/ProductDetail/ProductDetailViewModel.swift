@@ -22,10 +22,10 @@ final class ProductDetailViewModel: ObservableObject {
     @Published private(set) var isLoading = false
     @Published private(set) var errorMessage: String?
 
-    private let getProductDetailUseCase: GetProductDetailUseCaseProtocol
+    private let getProductDetailUseCase: GetProductDetailUseCase
     private let productId: Int
 
-    init(productId: Int, getProductDetailUseCase: GetProductDetailUseCaseProtocol) {
+    init(productId: Int, getProductDetailUseCase: GetProductDetailUseCase) {
         self.productId = productId
         self.getProductDetailUseCase = getProductDetailUseCase
     }

@@ -8,11 +8,8 @@
 //   }` on Android.
 //
 
-protocol GetProductDetailUseCaseProtocol {
-    func execute(id: Int) async throws -> Product
-}
 
-final class GetProductDetailUseCase: GetProductDetailUseCaseProtocol {
+final class GetProductDetailUseCase {
     private let repository: ProductRepositoryProtocol
 
     init(repository: ProductRepositoryProtocol) {
