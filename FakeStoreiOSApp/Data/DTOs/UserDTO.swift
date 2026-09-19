@@ -8,6 +8,8 @@
 struct UserDTO: Codable {
     let id: Int
     let email: String
+    let username: String
+    let phone: String
     let name: NameDTO
 }
 

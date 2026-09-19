@@ -15,7 +15,7 @@ struct ProfileView: View {
     }
 
     var body: some View {
-        ScrollView {
+        Group {
             if viewModel.isLoading {
                 LoadingView()
             } else if let error = viewModel.errorMessage {
@@ -23,13 +23,13 @@ struct ProfileView: View {
                     Task { await viewModel.loadProfile() }
                 }
             } else if let profile = viewModel.profile {
-                List {
+                List {  
                     Section {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(profile.fullName)
                                 .font(.title2)
                                 .bold()
-                            Text("@\(profile.firstName)")
+                            Text("@\(profile.username)")
                                 .font(.subheadline)
                                 .foregroundColor(.secondary)
                         }
@@ -38,10 +38,8 @@ struct ProfileView: View {
 
                     Section("Contact") {
                         LabeledContent("Email", value: profile.email)
-                        LabeledContent("Phone", value: profile.email)
+                        LabeledContent("Phone", value: profile.phone)
                     }
-
-                
                 }
             }
         }

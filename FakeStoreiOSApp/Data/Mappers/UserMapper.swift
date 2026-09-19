@@ -10,6 +10,8 @@ enum UserMapper{
         UserProfile(
             id: dto.id,
             email: dto.email,
+            username: dto.username,
+            phone: dto.phone,
             firstName: dto.name.firstname,
             lastName: dto.name.lastname
         )

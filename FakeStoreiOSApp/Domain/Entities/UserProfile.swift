@@ -8,7 +8,9 @@
 struct UserProfile: Codable, Equatable {
     let id: Int
     let email: String
+    let username: String
+    let phone: String
     let firstName: String
     let lastName: String
-    var fullName:String { "\(firstName) \(lastName)" }
+    var fullName: String { "\(firstName) \(lastName)" }
 }
