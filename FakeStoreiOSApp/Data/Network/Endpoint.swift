@@ -24,6 +24,7 @@ import Foundation
 enum Endpoint {
     case products
     case productDetail(id: Int)
+    case userProfile(id: Int)
 
     private var baseURL: String { "https://fakestoreapi.com" }
 
@@ -33,6 +34,8 @@ enum Endpoint {
             return URL(string: "\(baseURL)/products")
         case .productDetail(let id):
             return URL(string: "\(baseURL)/products/\(id)")
+        case .userProfile(let id):
+            return URL(string: "\(baseURL)/users/\(id)")
         }
     }
 }

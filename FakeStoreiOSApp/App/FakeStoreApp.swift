@@ -30,12 +30,19 @@ struct FakeStoreApp: App {
     }
 
     var body: some Scene {
-        WindowGroup {
-            // First screen shown on launch — like the launcher Activity/Fragment.
-            ProductListView(
-                viewModel: container.makeProductListViewModel(),
-                router: router
-            )
+            WindowGroup {
+                TabView {
+                    ProductListView(
+                        viewModel: container.makeProductListViewModel(),
+                        router: router
+                    )
+                    .tabItem { Label("Products", systemImage: "bag") }
+
+                    NavigationStack {
+                        ProfileView(viewModel: container.makeProfileViewModel())
+                    }
+                    .tabItem { Label("Profile", systemImage: "person.circle") }
+                }
+            }
         }
-    }
 }
