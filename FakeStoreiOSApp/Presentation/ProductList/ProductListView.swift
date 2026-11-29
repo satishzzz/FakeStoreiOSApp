@@ -21,6 +21,7 @@
 //
 
 import SwiftUI
+import Kingfisher
 
 struct ProductListView: View {
     // @StateObject = this View OWNS the ViewModel's lifecycle (created once,
@@ -87,12 +88,17 @@ private struct ProductRow: View {
             // AsyncImage == Coil's `AsyncImage`/`rememberAsyncImagePainter`.
             // Built into SwiftUI, no third-party image-loading lib required
             // for basic use cases.
-            AsyncImage(url: URL(string: product.imageURL)) { image in
-                image.resizable().aspectRatio(contentMode: .fit)
-            } placeholder: {
-                ProgressView()
-            }
-            .frame(width: 50, height: 50)
+//            AsyncImage(url: URL(string: product.imageURL)) { image in
+//                image.resizable().aspectRatio(contentMode: .fit)
+//            } placeholder: {
+//                ProgressView()
+//            }
+//            .frame(width: 50, height: 50)
+            // In ProductDetailView.swift:
+            KFImage(URL(string: product.imageURL))
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .frame(width: 50, height: 50)
 
             VStack(alignment: .leading) {
                 Text(product.title).font(.subheadline).lineLimit(2)
